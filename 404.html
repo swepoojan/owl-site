@@ -62,7 +62,7 @@ th{color:var(--muted);font-weight:500}.pill{display:inline-block;padding:2px 9px
   var slug = decodeURIComponent(location.pathname.split('/')[2] || '');
   var H = { 'X-Tunnel-Skip-AntiPhishing-Page': 'true', 'ngrok-skip-browser-warning': '1' };
   function t(id, v) { document.getElementById(id).textContent = v; }
-  fetch(OWL_API + '/api/demo/' + encodeURIComponent(slug), { headers: H }).then(function (r) {
+  fetch(OWL_API + '/api/demo/' + encodeURIComponent(slug) + location.search, { headers: H }).then(function (r) {
     if (!r.ok) throw new Error(r.status); return r.json();
   }).then(function (d) {
     document.title = d.business_name + ' · AI assistant preview';
@@ -80,7 +80,7 @@ th{color:var(--muted);font-weight:500}.pill{display:inline-block;padding:2px 9px
     var m = Object.assign(document.createElement('a'), { textContent: any ? 'Prefer an invoice / bank transfer?' : 'Activate my assistant',
       href: 'mailto:' + d.contact_email + '?subject=' + encodeURIComponent('Activate my assistant (' + d.slug + ')') });
     m.className = 'btn' + (any ? ' ghost' : ''); m.style.cssText = 'width:100%;text-align:center;margin:5px 0'; buy.appendChild(m);
-    t('days', 'Preview active for ' + d.days_left + ' more days.');
+    t('days', d.live ? 'Preview active for ' + d.days_left + ' more days.' : 'This preview has ended. Email us and we will switch it back on.');
     var s = document.createElement('script'); s.src = '/widget.js'; s.setAttribute('data-bot', d.slug); s.setAttribute('data-open', 'true');
     document.body.appendChild(s);
   }).catch(function () {
